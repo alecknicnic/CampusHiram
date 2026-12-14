@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="../" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="assets/rtu-logo.png" />
+  <title>Item Details | CampusHiram</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@latest/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@latest/500.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@latest/600.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/open-sans@latest/700.css" />
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body class="page-white">
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="pages/index.html" class="brand">
+        <img 
+          src="assets/rtu-logo.png" 
+          alt="RTU Official Logo" 
+          class="brand-logo"
+          onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/en/thumb/5/53/Rizal_Technological_University_Logo.png/220px-Rizal_Technological_University_Logo.png';"
+        />
+        <span class="brand-name">CampusHiram</span>
+      </a>
+
+      <nav class="app-nav-links" aria-label="Main navigation">
+        <a href="pages/explore.html" class="app-nav-item active">Browse</a>
+        <a href="pages/bookings.html" class="app-nav-item">My bookings</a>
+        <a href="pages/messages.html" class="app-nav-item">Messages</a>
+        <a href="pages/lender-items.html" class="app-nav-item">My listings</a>
+      </nav>
+
+      <div class="app-nav-right">
+        <!-- Help Dropdown / Popover -->
+        <div class="help-menu-wrapper">
+          <button type="button" id="helpBtn" class="nav-help-btn" aria-expanded="false" aria-controls="helpPopover">
+            Help
+          </button>
+
+          <div id="helpPopover" class="help-popover hidden" role="dialog" aria-label="How borrowing works">
+            <div class="help-popover-header">
+              <h2 class="guide-title">How borrowing works</h2>
+              <button type="button" id="closeHelpBtn" class="close-help-btn" aria-label="Close help">&times;</button>
+            </div>
+
+            <div class="guide-steps">
+              <div class="guide-step">
+                <h3>1. Choose an item</h3>
+                <p>Check the description and lender reviews.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>2. Book your dates</h3>
+                <p>See the total before you confirm.</p>
+              </div>
+
+              <div class="guide-step">
+                <h3>3. Meet and return</h3>
+                <p>Keep the exchange on campus.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <a href="pages/notifications.html" class="nav-notif-link">Notifications</a>
+        <a href="pages/profile.html" class="user-pill" id="navUserBadge">Account</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="explore-main">
+    <div class="explore-container">
+
+      <!-- Back Button Row -->
+      <div class="back-row">
+        <a href="pages/explore.html" class="btn btn-outline btn-back">Back to browse</a>
+      </div>
+
+      <!-- Two-Column Item Details Layout -->
+      <section class="details-grid">
+
+        <!-- Left Column: Image, Description & Peer Reviews -->
+        <div class="details-left">
+          <div class="details-image-card">
+            <img
+              id="itemImage"
+              src=""
+              alt="Item preview"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22320%22 height=%22240%22 viewBox=%220 0 320 240%22><rect width=%22320%22 height=%22240%22 fill=%22%23FFFFFF%22/><rect x=%2295%22 y=%2274%22 width=%22130%22 height=%2276%22 rx=%228%22 fill=%22%23E2E8F0%22/><text x=%22160%22 y=%22188%22 font-family=%22Arial%22 font-size=%2214%22 fill=%22%2364748B%22 text-anchor=%22middle%22>Item Photo</text></svg>';"
+            />
+          </div>
+
+          <div class="about-item-section">
+            <h2 class="about-item-title">About this item</h2>
+            <div id="itemDescriptionList" class="about-item-copy">
+              <p>Loading item description...</p>
+            </div>
+          </div>
+
+<div class="reviews-card">
+            <div class="reviews-header">
+              <h3 class="reviews-heading" id="reviewsCountTitle">Peer reviews (0)</h3>
+              <span class="reviews-score" id="reviewsScore">0.0 / 5</span>
+            </div>
+
+            <div id="reviewsList" class="reviews-list">
+              <!-- Rendered dynamically by item-details.js -->
+            </div>
+
+            <!-- Write a Review Form -->
+            <div class="write-review-section">
+              <h4 class="write-review-title">Write a review</h4>
+              <div id="reviewAlert" class="alert-box hidden"></div>
+
+              <form id="reviewForm" novalidate>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="reviewRating">Rating</label>
+                    <select id="reviewRating" name="rating" required>
+                      <option value="5" selected>5.0 &mdash; Excellent</option>
+                      <option value="4">4.0 &mdash; Good</option>
+                      <option value="3">3.0 &mdash; Fair</option>
+                      <option value="2">2.0 &mdash; Poor</option>
+                      <option value="1">1.0 &mdash; Bad</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="reviewerCourse">Program / Course <span class="optional-tag">(optional)</span></label>
+                    <input
+                      type="text"
+                      id="reviewerCourse"
+                      name="course"
+                      placeholder="e.g. BSIT"
+                      maxlength="20"
+                    />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="reviewComment">Your review</label>
+                  <textarea
+                    id="reviewComment"
+                    name="comment"
+                    rows="3"
+                    placeholder="Share how the item worked and how the campus meetup went..."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" id="submitReviewBtn" class="btn btn-primary btn-review-submit">
+                  Post review
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Booking & Lender Card -->
+        <aside class="details-right">
+          <div class="booking-summary-card">
+            <p class="details-meta" id="itemMeta">&mdash;</p>
+            <h1 class="details-title" id="itemTitle">&mdash;</h1>
+            <p class="details-price"><strong id="itemPrice">&#8369;0</strong> <span>/ day</span></p>
+
+            <div class="availability-box">
+              <p class="availability-status" id="itemStatus">Checking availability...</p>
+              <p class="availability-note" id="itemReturnNote"></p>
+            </div>
+
+            <div class="lender-info-block">
+              <p class="lender-name" id="lenderName">&mdash;</p>
+              <p class="lender-stats" id="lenderStats">&mdash;</p>
+              <button type="button" id="viewLenderVerifyBtn" class="btn-link-inline">
+                View lender RTU ID &amp; verification
+              </button>
+            </div>
+
+            <div class="booking-actions">
+              <a href="pages/book-item.html" id="bookNowBtn" class="btn btn-primary">Book now</a>
+              <a href="pages/messages.html" id="messageLenderBtn" class="btn btn-outline">Message lender</a>
+            </div>
+
+            <p class="booking-helper-note">
+              You'll choose your dates and review the total before confirming.
+            </p>
+          </div>
+        </aside>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <span>CampusHiram &middot; RTU student community</span>
+      <span>Borrow responsibly. Return on time.</span>
+    </div>
+  </footer>
+
+  <script src="scripts/api-client.js"></script>
+
+  <script src="scripts/item-details.js"></script>
+  <script src="scripts/peer-profile-modal.js"></script>
+  <script src="scripts/verify-check.js"></script>
+  <script src="scripts/nav-drawer.js"></script>
+</body>
+</html>

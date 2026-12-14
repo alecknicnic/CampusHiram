@@ -1,0 +1,5 @@
+node_modules/
+.env
+backend/storage/
+assets/uploads/
+npm-debug.log*
